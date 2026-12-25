@@ -20,6 +20,7 @@ Flask web application for image uploads, Pillow image inspection, chat history a
 ```bash
 pip install -r requirements.txt
 gunicorn app:app
+```
 
 ## Deployment
 Live URL: https://flask-image-detection-chat.onrender.com
