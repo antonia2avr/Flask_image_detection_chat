@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Detection Chat</title>
+    <!-- Link external stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Image Detection Chat</h1>
+
+        <div class="intro">
+            <p>Upload an image (.png, .jpg, .jpeg, .webp) up to 5MB for detection and LLM summary.</p>
+        </div>
+
+        <hr>
+
+        <!-- Image upload form sent to /chat -->
+        <form action="/chat" method="POST" enctype="multipart/form-data" class="upload-form" onsubmit="showLoading()">
+            <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp" required>
+            <button type="submit" id="submitBtn">Upload</button>
+        </form>
+
+        <!-- Loading indicator shown while the request is running -->
+        <p id="loadingMsg" style="display: none;">Processing...</p>
+
+        <hr>
+
+        <!-- Chronological chat history -->
+        <div class="section">
+            <h2>Chat History</h2>
+
+            {% if history %}
+                {% for item in history %}
+                    <div class="chat-box {% if item.is_error %}error-box{% endif %}">
+                        <p><strong>File:</strong> {{ item.filename }}</p>
+
+                        <!-- Show thumbnail when a valid image was saved -->
+                        {% if item.img_url %}
+                            <img src="{{ item.img_url }}" alt="{{ item.filename }}" class="preview-img">
+                        {% endif %}
+
+                        <p><strong>Detections:</strong> {{ item.detections_text }}</p>
+                        <p><strong>Response:</strong> {{ item.llm_text }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No images uploaded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Disable submit button and show loading text during upload -->
+    <script>
+        function showLoading() {
+            document.getElementById("submitBtn").disabled = true;
+            document.getElementById("loadingMsg").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

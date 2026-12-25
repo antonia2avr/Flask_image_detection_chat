@@ -1,0 +1,129 @@
+/* Global box sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* Page background and typography */
+body {
+    margin: 0;
+    padding: 24px;
+    background-color: #d9ecff;
+    color: #1f2937;
+    font-family: Arial, sans-serif;
+}
+
+/* Main centered layout container */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Page title */
+h1 {
+    margin-top: 0;
+    color: #111827;
+}
+
+/* Introductory instructions */
+.intro p {
+    margin: 8px 0 16px;
+    color: #374151;
+}
+
+/* Bold black horizontal dividers around the upload section */
+hr {
+    border: none;
+    border-top: 4px solid #000000;
+    opacity: 1;
+    margin: 18px 0;
+}
+
+/* Upload form wrapper */
+.upload-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 3px solid #000000;
+    background-color: #e8f3ff;
+}
+
+/* File input text styling */
+input[type="file"] {
+    color: #111111;
+}
+
+/* Beige "Choose file" button */
+input[type="file"]::file-selector-button {
+    background-color: #f5ebd6;
+    color: #111111;
+    border: 2px solid #000000;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+/* Beige "Choose file" button hover state */
+input[type="file"]::file-selector-button:hover {
+    background-color: #eadbc0;
+}
+
+/* Beige "Upload" submit button */
+button[type="submit"],
+#submitBtn {
+    background-color: #f5ebd6;
+    color: #111111;
+    border: 2px solid #000000;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Beige "Upload" submit button hover state */
+button[type="submit"]:hover,
+#submitBtn:hover {
+    background-color: #eadbc0;
+}
+
+/* Chat history card */
+.history-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+/* Error state card styling */
+.history-card.error {
+    background-color: #fde8e8;
+    border: 1px solid #dc2626;
+}
+
+/* Uploaded image thumbnail inside history cards */
+.history-card img {
+    display: block;
+    max-width: 360px;
+    height: auto;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+/* Full-aspect thumbnail without cropping */
+.history-card img,
+.chat-item img,
+img[src*="/uploads/"] {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 280px;
+    max-height: 320px;
+    object-fit: contain;
+    margin: 10px 0;
+    border: 2px solid #000000;
+    border-radius: 4px;
+}
