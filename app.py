@@ -7,7 +7,7 @@ from PIL import Image
 from werkzeug.utils import secure_filename
 
 #App Flask
-app = Flask(__name__, template_folder="../templates", static_folder="../static")
+app = Flask(__name__)
 
 UPLOAD_FOLDER = os.path.join(app.static_folder, "uploads")
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
